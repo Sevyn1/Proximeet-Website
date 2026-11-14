@@ -44,7 +44,9 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="c.css?v=42" />
+    <link rel="stylesheet" href="tour.css?v=1" />
     <script src="c.js?v=17" defer></script>
+    <script src="tour.js?v=2" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -389,7 +391,7 @@
 
       <!-- App peek: live map screenshot in a phone frame -->
       <section class="c-section" id="app" aria-labelledby="app-title">
-        <div class="app-peek">
+        <div class="app-peek" data-pmt="app">
           <div class="app-peek-copy cv">
             <p class="c-kicker">A look at the app</p>
             <h2 id="app-title">The world around you. <em>Live.</em></h2>
@@ -405,22 +407,65 @@
             </p>
             <a class="c-btn" href="#download">Get the app</a>
           </div>
-          <div class="phone-wrap cv" style="--d: 0.15s">
-            <div class="phone-frame">
-              <img
-                src="images/app-map.jpg?v=8"
-                alt="ProxiMeet app map view with your current reason set to networking and twelve people nearby online for the same reasons"
-                width="780"
-                height="1694"
-                loading="lazy"
-              />
+          <div class="pmt cv" style="--d: 0.15s">
+            <div class="pmt-phone" data-app="light" role="group" aria-label="Interactive preview of the ProxiMeet app">
+              <div class="pmt-viewport">
+                <div class="pmt-screen"></div>
+                <img
+                  class="pmt-fallback"
+                  src="images/app-map.jpg?v=8"
+                  alt="ProxiMeet app map view with your current reason set to networking and twelve people nearby online for the same reasons"
+                  width="780"
+                  height="1694"
+                  loading="lazy"
+                />
+              </div>
             </div>
-            <span class="map-tag app-tag-1" aria-hidden="true"
-              ><i></i>Networking · online now</span
-            >
-            <span class="map-tag app-tag-2" aria-hidden="true"
-              ><i></i>12 people nearby</span
-            >
+            <div class="pmt-aside" aria-live="polite" hidden></div>
+          </div>
+          <div class="pmt-guide cv" style="--d: 0.1s">
+            <ol class="pmt-steps" aria-label="A walk through the app">
+              <li class="pmt-item" data-pmt-step="map">
+                <button type="button" class="pmt-step">
+                  <span class="n" aria-hidden="true">1</span>
+                  <strong>See who’s around</strong>
+                  <span class="d">Pick your reason, like networking, and the map shows people nearby who want the same thing. Watch people arrive, walk out of range and go offline as it happens.</span>
+                </button>
+              </li>
+              <li class="pmt-item" data-pmt-step="connect">
+                <button type="button" class="pmt-step">
+                  <span class="n" aria-hidden="true">2</span>
+                  <strong>Say hi on your terms</strong>
+                  <span class="d">You both see what you share before anything starts. Nothing happens until they accept.</span>
+                </button>
+              </li>
+              <li class="pmt-item" data-pmt-step="plan">
+                <button type="button" class="pmt-step">
+                  <span class="n" aria-hidden="true">3</span>
+                  <strong>Plan a meet-up</strong>
+                  <span class="d">Choose a verified public place and how long, add a note, and send the proposal.</span>
+                </button>
+              </li>
+              <li class="pmt-item" data-pmt-step="track">
+                <button type="button" class="pmt-step">
+                  <span class="n" aria-hidden="true">4</span>
+                  <strong>Walk toward each other</strong>
+                  <span class="d">Once you both agree, you see each other approach the meeting spot.</span>
+                </button>
+              </li>
+              <li class="pmt-item" data-pmt-step="spot">
+                <button type="button" class="pmt-step">
+                  <span class="n" aria-hidden="true">5</span>
+                  <strong>Find each other</strong>
+                  <span class="d">Matching colour and two shared words confirm it’s really them before you start the timer.</span>
+                </button>
+              </li>
+            </ol>
+            <div class="pmt-tools">
+              <button type="button" class="pmt-play">Pause tour</button>
+              <button type="button" class="pmt-mode" aria-pressed="false">Dark app</button>
+            </div>
+            <p class="pmt-loc" data-pmt-loc></p>
           </div>
         </div>
       </section>
@@ -435,7 +480,7 @@
             from your Safety centre.
           </p>
         </div>
-        <div class="safety-centre cv" role="group" aria-label="Safety centre features">
+        <div class="safety-centre cv" role="group" aria-label="Safety centre features" data-pmt="safety">
           <div class="sc-main">
             <h3>A check-in plan for every meetup</h3>
             <ol class="sc-steps">
@@ -457,53 +502,62 @@
             </ol>
           </div>
           <div class="sc-features">
-            <article>
-              <h4><span class="sc-dot sc-dot--coral" aria-hidden="true"></span>SOS contacts</h4>
+            <article data-pmt-step="centre">
+              <h4><button type="button" class="pmt-link"><span class="sc-dot sc-dot--coral" aria-hidden="true"></span>SOS contacts</button></h4>
               <p>
                 Add people you trust — an SOS sends them your name, your
                 meetup details and a live location link.
               </p>
             </article>
-            <article>
-              <h4><span class="sc-dot sc-dot--purple" aria-hidden="true"></span>Duress PIN</h4>
+            <article data-pmt-step="checkin">
+              <h4><button type="button" class="pmt-link"><span class="sc-dot sc-dot--purple" aria-hidden="true"></span>Duress PIN</button></h4>
               <p>
                 Forced to check in? Enter your duress PIN instead. ProxiMeet
                 looks normal but quietly alerts your SOS contacts.
               </p>
             </article>
-            <article>
-              <h4><span class="sc-dot sc-dot--blue" aria-hidden="true"></span>Live location sharing</h4>
+            <article data-pmt-step="live">
+              <h4><button type="button" class="pmt-link"><span class="sc-dot sc-dot--blue" aria-hidden="true"></span>Live location sharing</button></h4>
               <p>Choose who can see where you are during a live meet-up.</p>
             </article>
-            <article>
-              <h4><span class="sc-dot sc-dot--green" aria-hidden="true"></span>My safe places</h4>
+            <article data-pmt-step="places">
+              <h4><button type="button" class="pmt-link"><span class="sc-dot sc-dot--green" aria-hidden="true"></span>My safe places</button></h4>
               <p>
                 Get a buzz if you leave somewhere you feel safe. Only you can
                 see your places.
               </p>
             </article>
-            <article>
-              <h4><span class="sc-dot sc-dot--teal" aria-hidden="true"></span>Hidden places</h4>
+            <article data-pmt-step="hidden">
+              <h4><button type="button" class="pmt-link"><span class="sc-dot sc-dot--teal" aria-hidden="true"></span>Hidden places</button></h4>
               <p>
                 Stay offline automatically at the places you save, like home
                 or the office.
               </p>
             </article>
-            <article>
-              <h4><span class="sc-dot sc-dot--coral" aria-hidden="true"></span>Safety reminder</h4>
+            <article data-pmt-step="reminder">
+              <h4><button type="button" class="pmt-link"><span class="sc-dot sc-dot--coral" aria-hidden="true"></span>Safety reminder</button></h4>
               <p>A short safety reminder each time a meet-up starts.</p>
             </article>
           </div>
-          <figure class="sc-phone">
-            <div class="phone-frame phone-frame--sc">
-              <img
-                src="images/safety-centre.jpg"
-                alt="The ProxiMeet Safety centre screen, showing the Safe Meet check-in plan, SOS contacts and the check-in passcode"
-                width="640"
-                height="1390"
-                loading="lazy"
-              />
+          <figure class="sc-phone pmt pmt--dark">
+            <div class="pmt-phone" data-app="light" role="group" aria-label="Interactive preview of the ProxiMeet Safety centre and safety tools">
+              <div class="pmt-viewport">
+                <div class="pmt-screen"></div>
+                <img
+                  class="pmt-fallback"
+                  src="images/safety-centre.jpg"
+                  alt="The ProxiMeet Safety centre screen, showing the Safe Meet check-in plan, SOS contacts and the check-in passcode"
+                  width="640"
+                  height="1390"
+                  loading="lazy"
+                />
+              </div>
             </div>
+            <div class="pmt-tools">
+              <button type="button" class="pmt-play">Pause tour</button>
+              <button type="button" class="pmt-mode" aria-pressed="false">Dark app</button>
+            </div>
+            <div class="pmt-aside" aria-live="polite" hidden></div>
           </figure>
           <div class="sc-note">
             <strong>Every connection starts with a choice.</strong>

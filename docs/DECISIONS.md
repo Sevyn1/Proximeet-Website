@@ -61,3 +61,12 @@ Removed repeated route pins/dotted section dividers and how-step connector after
 
 ## 2026-10-22: Purposeful homepage sequence and pair photography
 Owner approved combining repetitive why/photo sections into specific reasons to connect. Original v3 now presents walking, gym and reading scenarios with locally hosted Pexels pair photographs (credits in v3/images/CREDITS.md), followed by clear interests → nearby discovery → mutual request/chat/meet steps. Removed secondary hero collage/floating slogans and repeated interests card from safety section. Existing #why and #moments anchors preserved; navigation label now Ways to connect. Legal wording untouched. 86 local references pass; four pages HTTP 200; JS syntax passes; desktop/mobile photo rendering inspected. No forms submitted, commits, push or deployment.
+
+
+## 2026-11-11: Interactive app tours in their own files
+
+The homepage phone mockups are now interactive HTML/CSS/JS recreations of the iOS app instead of screenshots, so visitors see how the app works and the content stays accurate to the product. The code lives in new `tour.css` and `tour.js` rather than c.css/c.js, with `pmt-` class names and an IIFE, because several generic names used by the mockup (ring, you, peer) already exist in c.css and the tours should be removable without touching the site's shared files.
+
+**Rationale:** screenshots were static, location-specific and hard to keep in step with the app; a scaled 393x852 canvas gives true iPhone type proportions. Personalisation deliberately avoids the Geolocation permission prompt: it reads the browser time zone locally and offers a manual city picker, because the guess can be wrong and the product's priority is privacy and safety. No external requests, images or libraries were added.
+
+**Constraints:** keep sample data clearly illustrative, keep the screenshots as no-JS fallbacks, never hardcode one country's emergency numbers in tour copy (the reminder says "your local emergency number"), and do not describe arrivals/departures as a shipped feature until confirmed in the apps.
