@@ -1,5 +1,17 @@
 # Technical Decisions
 
+## 2026-12-21: Umami for website stats
+
+**Decision:** Use Umami Cloud, loaded from c.js only on the live domain, with Do Not Track respected.
+
+**Rationale:** The owner chose it over Plausible (paid) and Google Analytics (cookies). It is cookie-free, has a free tier and supports custom events, so Google Play taps and signups can be counted.
+
+## 2026-12-21: One download page; waitlist is iOS only
+
+**Decision:** download.html serves both platforms and waitlist.html redirects to its iOS card. City-based rollout messaging is retired. This also supersedes the time-zone city personalisation in the 2026-11-11 tour decision.
+
+**Rationale:** The owner says the Android app is available broadly on Google Play, so the unreleased iOS app is the only reason for a waitlist. Printed QR codes already point at download.html, so that URL stays canonical.
+
 ## 2026-11-04: ProxiMeet is 18+ (supersedes the 2026-10-22 "all ages" direction)
 
 **Decision:** The owner confirmed ProxiMeet is currently for adults 18 and older, matching the 2026-11 campaign documents. Site updated accordingly: homepage FAQ ("built for adults 18 and older"), terms.html Intended audience ("must be at least 18 years old"), and privacy-policy.html §7 Age-Related Privacy (no knowing collection from under-18s, deletion contact). Legal pages' "Last updated" bumped to November 4, 2026. The child-safety standards page needed no change.

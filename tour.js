@@ -1,34 +1,9 @@
 (() => {
 const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-const CITY_DB = {
-  "Lagos": ["Yaba", "Ikeja", "Lekki", "Surulere"],
-  "Nairobi": ["Westlands", "Kilimani", "Karen", "Parklands"],
-  "Accra": ["Osu", "Labone", "Airport City", "East Legon"],
-  "Johannesburg": ["Sandton", "Melville", "Rosebank", "Maboneng"],
-  "Cairo": ["Zamalek", "Maadi", "Heliopolis", "Downtown"],
-  "London": ["Shoreditch", "Camden", "Brixton", "Soho"],
-  "New York": ["Williamsburg", "Chelsea", "Harlem", "SoHo"],
-  "Toronto": ["The Annex", "Kensington", "Leslieville", "Yorkville"],
-  "Chicago": ["Wicker Park", "The Loop", "Lincoln Park", "Pilsen"],
-  "Los Angeles": ["Silver Lake", "Venice", "Koreatown", "Downtown"],
-  "Dubai": ["Marina", "Deira", "Jumeirah", "Business Bay"]
-};
-const CITY_ALIAS = { "Calcutta": "Kolkata", "Saigon": "Ho Chi Minh City", "Kiev": "Kyiv", "Rangoon": "Yangon", "Detroit": "Toronto" };
-const detectCity = () => {
-  try {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-    if (!tz.includes("/") || tz.startsWith("Etc")) return "";
-    const c = tz.split("/").pop().replace(/_/g, " ");
-    return CITY_ALIAS[c] || c;
-  } catch (e) { return ""; }
-};
-const LOC = { auto: detectCity(), pick: "" };
-try { LOC.pick = localStorage.getItem("pm-city") || ""; } catch (e) { LOC.pick = ""; }
-const cityNow = () => (LOC.pick === "generic" ? "" : LOC.pick || LOC.auto);
-const districtNames = () => CITY_DB[cityNow()] || ["City centre", "Old town", "Riverside", "Market district"];
+const DISTRICTS = ["City centre", "Old town", "Riverside", "Market district"];
 const DIST_POS = [[236, 214], [24, 356], [130, 712], [250, 622]];
-const districtHtml = () => districtNames().map((d, i) => `<span class="dist" style="left:${DIST_POS[i][0]}px;top:${DIST_POS[i][1]}px">${d}</span>`).join("");
+const districtHtml = () => DISTRICTS.map((d, i) => `<span class="dist" style="left:${DIST_POS[i][0]}px;top:${DIST_POS[i][1]}px">${d}</span>`).join("");
 const clockText = () => {
   try {
     return new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M$/i, "");
@@ -260,13 +235,13 @@ const screensA = {
         note("arrive", p);
       };
       const leave = () => {
-        const p = pick(crowd.filter(x => x.state === "in" && !x.walkIn));
+        const p = pick(crowd.filter(x => x.state === "in" && !x.walkIn && x.n !== (current || "Maya")));
         if (!p) return;
         p.state = "leaving";
         note("leave", p);
       };
       const drop = () => {
-        const p = pick(crowd.filter(x => x.state === "in" && !x.walkIn));
+        const p = pick(crowd.filter(x => x.state === "in" && !x.walkIn && x.n !== (current || "Maya")));
         if (!p) return;
         p.state = "dropping";
         p.el.classList.add("off");
@@ -288,10 +263,10 @@ const screensA = {
         else if (roll < 0.46) arrive();
         else if (roll < 0.74) leave();
         else drop();
-        ctx.later(tick, 1800 + Math.random() * 1600);
+        ctx.later(tick, 1300 + Math.random() * 900);
       };
-      ctx.later(tick, 1500);
-      ctx.later(() => show(byName("Maya").el), 900);
+      ctx.later(tick, 900);
+      ctx.later(() => show(byName("Maya").el), 1600);
 
       let last = 0;
       let lastCount = -1;
@@ -368,13 +343,13 @@ const screensA = {
             btn.disabled = false;
             btn.className = "btn teal";
             btn.innerHTML = `${ic("check", 22)}Maya accepted. Plan a meet-up`;
-          }, 1300);
+          }, 1200);
         } else if (state === 2) {
           ctx.tour.go("plan");
         }
       };
       btn.addEventListener("click", press);
-      ctx.later(press, 1800);
+      ctx.later(press, 1300);
     }
   }),
 
@@ -417,17 +392,22 @@ const screensA = {
       const type = () => {
         n++;
         note.innerHTML = text.slice(0, n) + '<span class="caret"></span>';
-        if (n < text.length) ctx.later(type, 70);
+        if (n < text.length) ctx.later(type, 45);
       };
-      ctx.later(type, 800);
+      ctx.later(type, 600);
       const send = el.querySelector("#send");
       send.addEventListener("click", () => {
         send.className = "btn teal";
         send.disabled = true;
         send.innerHTML = `${ic("check", 22)}Proposal sent`;
         ctx.toast(`<span class="appic">${ic("cal", 20)}</span><span><b>Waiting for Maya</b>Once she confirms, the meet is on.</span>`);
+        const place = venues.find(v => v.getAttribute("aria-pressed") === "true").querySelector("b").textContent;
+        ctx.later(() => {
+          send.innerHTML = `${ic("check", 22)}Meet-up confirmed`;
+          ctx.toast(`<span class="appic">${ic("check", 20)}</span><span><b>Maya confirmed</b>You're meeting at ${place}.</span>`);
+        }, 1500);
       });
-      ctx.later(() => { if (!send.disabled) send.click(); }, 5200);
+      ctx.later(() => { if (!send.disabled) send.click(); }, 2300);
     }
   }),
 
@@ -436,7 +416,7 @@ const screensA = {
 <svg class="mapsvg" viewBox="0 0 393 852" aria-hidden="true"><path id="p1" d="M70 590 C92 520 150 440 192 392" fill="none" stroke="#9b59b6" stroke-width="5" stroke-dasharray="1 11" stroke-linecap="round" opacity="0.85"/><path id="p2" d="M322 190 C308 250 262 318 212 366" fill="none" stroke="#ff6b6b" stroke-width="5" stroke-dasharray="1 11" stroke-linecap="round" opacity="0.85"/></svg>
 <span class="mk pn" style="left:202px;top:384px">${ic("cup", 20, 2.4)}</span>
 <span class="mk me" id="m1">${pic("me")}</span><span class="mk" id="m2">${pic("Maya")}</span>
-<div class="status"><div><b id="st">Meeting Maya</b><span id="ds">Maya is 320 m away</span></div><span class="ico" style="background:#2faa50;color:#fff">${ic("shield", 22)}</span></div>
+<div class="status"><div><b id="st">Meeting Maya</b><span id="ds">Maya is 120 m away</span></div><span class="ico" style="background:#2faa50;color:#fff">${ic("shield", 22)}</span></div>
 <div class="bottomcard"><div style="display:flex;gap:13px;align-items:center"><span class="ico te">${ic("timer", 22)}</span><div class="t" style="flex:1"><b style="font-size:17px;font-weight:600">Safe Meet is ready</b><div style="font-size:15px;color:var(--a-muted)" id="sub">Starts when you find each other</div></div></div><button class="btn ghost" type="button">Suggest 60 min</button></div>
 </div>`,
     aside: `<strong>Live only with both yes's</strong><span>Tracking only starts once both of you agree, and it ends when the meet does.</span>`,
@@ -459,11 +439,11 @@ const screensA = {
         const e = 1 - Math.pow(1 - t, 2);
         place(m1, p1, L1, e);
         place(m2, p2, L2, e);
-        const rem = Math.round(((1 - e) * (L1 + L2)) * 0.7 / 10) * 10;
+        const rem = Math.round((120 - 100 * e) / 10) * 10;
         if (t >= 1) {
-          st.textContent = "You're with Maya";
-          ds.textContent = "You've arrived";
-          sub.textContent = "Tap I've found them to start the timer";
+          st.textContent = "You've arrived";
+          ds.textContent = `Maya is ${rem} m away`;
+          sub.textContent = "Starts when you find each other";
         } else {
           st.textContent = "Meeting Maya";
           ds.textContent = `Maya is ${rem} m away`;
@@ -471,13 +451,13 @@ const screensA = {
         }
       };
       draw(0);
-      ctx.anim(6500, draw, { loop: true, hold: 2200 });
+      ctx.anim(4300, draw);
     }
   }),
 
   spot: c => ({
     night: true,
-    html: `<div class="nightwrap"><span class="closebtn">${ic("x", 20)}</span><span class="distance" id="sd">38 m away</span>
+    html: `<div class="nightwrap"><span class="closebtn">${ic("x", 20)}</span><span class="distance" id="sd">20 m away</span>
 <div style="height:36px"></div>
 <h4>Hold your phone up</h4>
 <p>Maya's screen is flashing this same colour. Both phones show the same colour. When you see it on their screen, tap I've found them.</p>
@@ -487,16 +467,19 @@ const screensA = {
     aside: `<strong>Know it's really them</strong><span>Both phones show the same colour and you each say the same two words. If they don't match, it isn't them.</span>`,
     mount(el, aside, ctx) {
       const sd = el.querySelector("#sd");
-      ctx.anim(7000, t => { sd.textContent = `${Math.max(2, Math.round(38 * (1 - t) + 2))} m away`; }, { loop: true, hold: 1500 });
+      ctx.anim(3200, t => { sd.textContent = `${Math.round(18 * (1 - t) + 2)} m away`; });
       const buzz = el.querySelector("#buzz");
       buzz.addEventListener("click", () => {
         buzz.textContent = "Buzzed Maya";
         buzz.disabled = true;
         ctx.later(() => { buzz.textContent = "Buzz Maya"; buzz.disabled = false; }, 2500);
       });
-      el.querySelector("#found").addEventListener("click", () => {
+      const found = el.querySelector("#found");
+      found.addEventListener("click", () => {
+        found.disabled = true;
         ctx.toast(`<span class="appic">${ic("timer", 20)}</span><span><b>Safe Meet timer started</b>1 hr. Someone always has your back.</span>`);
       });
+      ctx.later(() => found.click(), 3700);
     }
   })
 };
@@ -536,7 +519,7 @@ ${sec("Privacy", `<div class="row"><span class="ico pu">${ic("eyeoff", 22)}</spa
       sc.addEventListener("pointerdown", () => { touched = true; });
       sc.addEventListener("wheel", () => { touched = true; }, { passive: true });
       if (!reduce) {
-        ctx.anim(14000, t => {
+        ctx.anim(9000, t => {
           if (touched) return;
           const m = sc.scrollHeight - sc.clientHeight;
           const k = t < 0.5 ? t * 2 : (1 - t) * 2;
@@ -595,7 +578,7 @@ ${sec("Privacy", `<div class="row"><span class="ico pu">${ic("eyeoff", 22)}</spa
             dots[i].classList.add("f");
             const key = root.querySelector(`.pad [data-k="${k}"]`);
             if (key) { key.classList.add("hit"); ctx.later(() => key.classList.remove("hit"), 140); }
-          }, 450 + i * 380));
+          }, 450 + i * 260));
           ctx.later(() => {
             done();
             who.innerHTML = duress
@@ -603,7 +586,7 @@ ${sec("Privacy", `<div class="row"><span class="ico pu">${ic("eyeoff", 22)}</spa
               : `<span>Nothing is sent. Jamie hears nothing, because the meet ended safely.</span>`;
             busy = false;
             ctx.later(ask, 4500);
-          }, 450 + 4 * 380 + 350);
+          }, 450 + 4 * 260 + 350);
         }, 350);
       };
       ask();
@@ -620,6 +603,7 @@ ${sec("Privacy", `<div class="row"><span class="ico pu">${ic("eyeoff", 22)}</spa
       ctx.later(countdown, 1000);
       aside.querySelector("#t1").addEventListener("click", () => enter(false));
       aside.querySelector("#t2").addEventListener("click", () => enter(true));
+      ctx.later(() => enter(true), 1800);
     }
   }),
 
@@ -637,11 +621,11 @@ ${sec("Privacy", `<div class="row"><span class="ico pu">${ic("eyeoff", 22)}</spa
       const m = el.querySelector("#lme");
       const path = el.querySelector("#lpath");
       const L = path.getTotalLength();
-      ctx.anim(7000, t => {
+      ctx.anim(5200, t => {
         const pt = path.getPointAtLength(L * t);
         m.style.left = pt.x + "px";
         m.style.top = pt.y + "px";
-      }, { loop: true, hold: 800 });
+      }, { loop: true, hold: 1800 });
     }
   }),
 
@@ -657,7 +641,7 @@ ${sec("Privacy", `<div class="row"><span class="ico pu">${ic("eyeoff", 22)}</spa
       el.querySelectorAll(".tog").forEach(t => t.addEventListener("click", () => t.setAttribute("aria-checked", String(t.getAttribute("aria-checked") !== "true"))));
       const me = el.querySelector("#pme");
       let shown = false;
-      ctx.anim(8000, t => {
+      ctx.anim(5200, t => {
         const e = Math.min(1, t * 1.25);
         me.style.left = 115 + e * 140 + "px";
         me.style.top = 605 - e * 130 + "px";
@@ -699,13 +683,13 @@ ${sec("Privacy", `<div class="row"><span class="ico pu">${ic("eyeoff", 22)}</spa
         if (b) set(b === vw.querySelectorAll("button")[1]);
       });
       let others = false;
-      const tick = () => { others = !others; set(others); ctx.later(tick, 3400); };
-      ctx.later(tick, 2600);
+      const tick = () => { others = !others; set(others); ctx.later(tick, 3600); };
+      ctx.later(tick, 2500);
     }
   })
 };
 
-const DUR = { map: 14000, connect: 8000, plan: 10000, track: 9500, spot: 9000, centre: 14000, reminder: 7000, checkin: 14000, live: 8000, places: 9500, hidden: 9000 };
+const DUR = { map: 7500, connect: 5000, plan: 6500, track: 5500, spot: 6000, centre: 9000, reminder: 5500, checkin: 8500, live: 6000, places: 6500, hidden: 6000 };
 
 function mount(root, screens) {
   const phone = root.querySelector(".pmt-phone");
@@ -853,29 +837,6 @@ function mount(root, screens) {
   } else {
     onVisible(true);
   }
-
-  window.addEventListener("pmt-city", () => { if (!suspended) go(idx); });
-}
-
-function mountCityPicker(el) {
-  const txt = document.createElement("span");
-  const sel = document.createElement("select");
-  sel.setAttribute("aria-label", "Choose a city for the map preview");
-  el.append(txt, sel);
-  const cities = Object.keys(CITY_DB);
-  const refresh = () => {
-    const c = cityNow();
-    txt.innerHTML = c ? `Map places shown for <b>${c}</b>${LOC.pick ? "" : ", guessed from your device's time zone"}. Nothing is sent anywhere.` : "Showing generic map places. Nothing is sent anywhere.";
-    sel.innerHTML = `<option value="">${LOC.auto ? "Auto: " + LOC.auto : "Auto"}</option>` + cities.map(n => `<option value="${n}">${n}</option>`).join("") + `<option value="generic">Somewhere else</option>`;
-    sel.value = LOC.pick;
-  };
-  sel.addEventListener("change", () => {
-    LOC.pick = sel.value;
-    try { localStorage.setItem("pm-city", LOC.pick); } catch (e) {}
-    refresh();
-    window.dispatchEvent(new Event("pmt-city"));
-  });
-  refresh();
 }
 
 const SETS = { app: screensA, safety: screensB };
@@ -883,5 +844,4 @@ document.querySelectorAll("[data-pmt]").forEach(root => {
   const set = SETS[root.dataset.pmt];
   if (set && root.querySelector(".pmt-screen")) mount(root, set);
 });
-document.querySelectorAll("[data-pmt-loc]").forEach(mountCityPicker);
 })();

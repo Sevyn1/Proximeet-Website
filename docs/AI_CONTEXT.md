@@ -4,7 +4,7 @@ Last verified: 2026-10-04
 
 ## Product and site
 
-ProxiMeet is presented by its website as a service for connecting people nearby based on real-time intent in public spaces. The site includes a main marketing page, waitlist page, privacy policy, and terms page; a former download/launch page was removed on 2026-10-04. These descriptions reflect the repository content; they do not establish current product availability or operating status.
+ProxiMeet is presented by its website as a service for connecting people nearby based on real-time intent in public spaces. The site includes a main marketing page, a download page (Google Play link plus iOS waitlist; `waitlist.html` redirects to it), contact, child-safety, privacy policy, and terms pages. These descriptions reflect the repository content; they do not establish current product availability or operating status.
 
 ## Architecture
 
@@ -19,6 +19,9 @@ ProxiMeet is presented by its website as a service for connecting people nearby 
 
 ## Conventions and constraints
 
+- The registered company name is "Proximeet Technologies Inc." (owner confirmed 2026-12-21), not "Ltd." or "Limited".
+- Never alter, recolour or filter the ProxiMeet logo (owner instruction, 2026-12-21). If it is hard to read, change the background behind it.
+- Marketing copy: the owner's approved source is `ProxiMeet_Prelaunch_Marketing_Final.docx` (supplied 2026-12-21, kept outside the repo). Primary line: "Meet people nearby. Connect in real life." Tone: human, confident, welcoming, conversational. Do not promise safety, friendship, or that someone is always nearby; do not sound like a dating app or emergency service; always write "ProxiMeet" outside legal names.
 - Preserve the existing static-page architecture and page-specific layout unless the requested work calls for a broader change.
 - Keep edits focused and follow nearby HTML, CSS, and JavaScript formatting.
 - Check all links, form destinations, page metadata, responsive behavior, and related pages when changing shared or navigational content.

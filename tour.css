@@ -28,14 +28,10 @@
 .pmt-tools button { min-height: 36px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .pmt-tools button:hover { border-color: #b9a2d3; }
 .pmt-tools button[aria-pressed="true"] { background: var(--pm-purple); border-color: var(--pm-purple); color: #fff; }
-.pmt-tools button:focus-visible, .pmt-loc select:focus-visible, .pmt-tbtn:focus-visible { outline: 3px solid var(--pm-purple); outline-offset: 2px; }
+.pmt-tools button:focus-visible, .pmt-tbtn:focus-visible { outline: 3px solid var(--pm-purple); outline-offset: 2px; }
 .pmt-tools .pmt-play, .pmt-tools .pmt-mode { display: none; }
 .pmt-ready .pmt-tools .pmt-play, .pmt-ready .pmt-tools .pmt-mode { display: inline-block; }
 
-.pmt-loc { margin: 0; display: none; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; line-height: 1.5; color: var(--text-soft); }
-.pmt-ready .pmt-loc { display: flex; }
-.pmt-loc b { color: var(--text); font-weight: 600; }
-.pmt-loc select { min-height: 34px; max-width: 100%; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--text); font: inherit; font-size: 13px; }
 
 .pmt-aside { width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--text-soft); font-size: 14px; line-height: 1.6; box-sizing: border-box; }
 .pmt-aside[hidden] { display: none; }

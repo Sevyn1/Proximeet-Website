@@ -1,0 +1,12 @@
+# Send www.proximeet.ca to the main address, proximeet.ca
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.proximeet\.ca$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(.*)$ https://proximeet.ca/$1 [R=301,L]
+
+# Browsers check for a newer page on every visit; other files keep their normal caching
+<IfModule mod_headers.c>
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>

@@ -124,7 +124,9 @@ if (heroCards.length > 1) {
     }
     return 'default';
   };
+  let cycling = false;
   const focusCountry = code => {
+    if (cycling) return;
     const region = regionFor(String(code || '').toUpperCase());
     const target = heroCards.find(card => card.dataset.region === region);
     if (!target || target.dataset.pos === '0') return;
@@ -141,6 +143,24 @@ if (heroCards.length > 1) {
   } else {
     getCountry().then(code => { if (code) focusCountry(code); });
   }
+
+  // Cycle through the stack, pausing on hover and while off screen.
+  const stack = heroCards[0].parentElement;
+  const hero = stack.closest('.c-hero');
+  const next = () => {
+    if (document.hidden || stack.matches(':hover') || hero?.classList.contains('motion-offscreen')) return;
+    cycling = true;
+    const front = heroCards.find(card => card.dataset.pos === '0');
+    front.classList.add('is-leaving');
+    heroCards.forEach(card => {
+      if (card !== front) card.dataset.pos = String(Number(card.dataset.pos) - 1);
+    });
+    setTimeout(() => {
+      front.dataset.pos = String(heroCards.length - 1);
+      front.classList.remove('is-leaving');
+    }, 500);
+  };
+  if (!reducedMotion.matches) setInterval(next, 4500);
 }
 
 // Localized emergency number in the safety tips (markup defaults to 911).
@@ -163,5 +183,34 @@ if (emergencyEls.length) {
       if (emergencyNumbers[n].split(' ').includes(code)) { number = n; break; }
     }
     emergencyEls.forEach(el => { el.textContent = number; });
+  });
+}
+
+// Visitor stats (Umami: no cookies). The Website ID is public, not a secret.
+// Empty it to switch stats off. Only counts visits on the live domain.
+const UMAMI_WEBSITE_ID = 'f4bc812b-2f90-4a29-91b4-4c0fe5965296';
+if (UMAMI_WEBSITE_ID && /^(www\.)?proximeet\.ca$/.test(location.hostname)) {
+  const track = (name, data) => window.umami?.track(name, data);
+  const stats = document.createElement('script');
+  stats.src = 'https://cloud.umami.is/script.js';
+  stats.defer = true;
+  stats.dataset.websiteId = UMAMI_WEBSITE_ID;
+  stats.dataset.doNotTrack = 'true';
+  stats.addEventListener('load', () => {
+    if (!location.pathname.endsWith('/thank-you.html')) return;
+    const form = new URLSearchParams(location.search).get('for');
+    if (form === 'waitlist') track('ios-waitlist-signup');
+    if (form === 'message') track('contact-message');
+  });
+  document.head.append(stats);
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    if (link.href.includes('play.google.com/store')) {
+      track('google-play-click', { page: location.pathname });
+    } else if (link.classList.contains('social-link')) {
+      track('social-click', { network: new URL(link.href).hostname.replace('www.', '') });
+    }
   });
 }
